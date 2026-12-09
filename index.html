@@ -1,1105 +1,420 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>جدول کارکرد بیل</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHAR AI</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        html {
-            direction: rtl;
-        }
+body {
+    margin: 0;
+    background: #0b1020;
+    color: white;
+    font-family: Tahoma, sans-serif;
+    height: 100vh;
+    display: flex;
+}
 
-        body {
-            margin: 0;
-            padding: 15px;
-            background: #f1f3f5;
-            color: #222;
-            font-family: Tahoma, Arial, sans-serif;
-            text-align: right;
-            direction: rtl;
-        }
+/* Sidebar */
 
-        .container {
-            max-width: 1600px;
-            margin: auto;
-            padding: 20px;
-            background: #fff;
-            border-radius: 10px;
-        }
+.sidebar {
+    width: 250px;
+    background: #11182b;
+    padding: 22px;
+    border-left: 1px solid #252d43;
+}
 
-        h1 {
-            direction: rtl;
-            text-align: center;
-            font-size: 28px;
-            margin: 10px 0 20px;
-            unicode-bidi: normal;
-        }
+.logo {
+    color: #a78bfa;
+    font-size: 24px;
+    margin-bottom: 30px;
+}
 
-        .buttons {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 15px;
-            direction: rtl;
-        }
+.new-chat {
+    width: 100%;
+    padding: 14px;
+    background: #7654e8;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+}
 
-        .range-control {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 14px;
-            font-weight: bold;
-        }
+.sidebar h3 {
+    color: #929bb0;
+    font-size: 13px;
+    margin-top: 30px;
+}
 
-        .range-control input {
-            width: 75px;
-            padding: 9px 5px;
-            border: 1px solid #bbb;
-            border-radius: 5px;
-            font-family: Tahoma, Arial, sans-serif;
-            font-size: 16px;
-            text-align: center;
-            direction: rtl;
-        }
+#history button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    background: #1c263d;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    text-align: right;
+}
 
-        button {
-            padding: 11px 14px;
-            border: none;
-            border-radius: 5px;
-            background: #176b87;
-            color: white;
-            font-family: Tahoma, Arial, sans-serif;
-            font-size: 14px;
-            cursor: pointer;
-        }
+/* Main */
 
-        button:hover {
-            opacity: 0.85;
-        }
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
 
-        .save {
-            background: #218838;
-        }
+header {
+    height: 75px;
+    background: #11182b;
+    border-bottom: 1px solid #252d43;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+}
 
-        .print {
-            background: #6f42c1;
-        }
+.status {
+    color: #4ade80;
+    font-size: 13px;
+}
 
-        .danger {
-            background: #c0392b;
-        }
+#chatBox {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
 
-        .add {
-            background: #218838;
-        }
+.welcome {
+    text-align: center;
+    margin-top: 100px;
+}
 
-        .table-container {
-            width: 100%;
-            overflow-x: auto;
-        }
+.welcome h1 {
+    font-size: 35px;
+    color: #a78bfa;
+}
 
-        table {
-            width: 100%;
-            min-width: 1050px;
-            table-layout: fixed;
-            border-collapse: collapse;
-            direction: rtl;
-        }
+.welcome p {
+    color: #9ca3af;
+}
 
-        th,
-        td {
-            border: 1px solid #888;
-            padding: 6px 4px;
-            text-align: center;
-            vertical-align: middle;
-        }
+/* Messages */
 
-        th {
-            background: #d3d3d3;
-            font-size: 14px;
-            font-weight: bold;
-            direction: rtl;
-            unicode-bidi: normal;
-            line-height: 1.7;
-        }
+.message {
+    max-width: 75%;
+    padding: 15px 18px;
+    border-radius: 15px;
+    margin: 15px 0;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
 
-        td input {
-            display: block;
-            width: 100%;
-            min-width: 0;
-            padding: 8px 4px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-family: Tahoma, Arial, sans-serif;
-            font-size: 16px;
-            box-sizing: border-box;
-            background: #fff;
-            color: #222;
-        }
+.user {
+    background: #6941c6;
+    margin-right: auto;
+}
 
-        td input.day-input,
-        td input.notes {
-            direction: rtl !important;
-            unicode-bidi: normal !important;
-            writing-mode: horizontal-tb !important;
-            text-orientation: mixed;
-            font-family: Tahoma, Arial, sans-serif !important;
-        }
+.bot {
+    background: #1c2942;
+    margin-left: auto;
+}
 
-        td input.day-input {
-            text-align: center !important;
-        }
+.message small {
+    display: block;
+    color: #b7bdd0;
+    font-size: 10px;
+    margin-top: 5px;
+}
 
-        td input.notes {
-            text-align: center !important;
-        }
+/* Input */
 
-        td input.day-input:focus,
-        td input.notes:focus {
-            outline: 2px solid #176b87;
-            outline-offset: -1px;
-            border-color: #176b87;
-        }
+.input-area {
+    padding: 20px;
+    display: flex;
+    gap: 12px;
+    border-top: 1px solid #252d43;
+    background: #11182b;
+}
 
-        .row-number {
-            direction: rtl;
-            text-align: center;
-            font-size: 15px;
-        }
+input {
+    flex: 1;
+    min-width: 0;
+    background: #202b42;
+    border: 1px solid #39465f;
+    border-radius: 13px;
+    padding: 16px;
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
 
-        td input.date-input,
-        td input.clock-input,
-        td input.duration-input,
-        td input.duration {
-            direction: ltr;
-            text-align: center;
-        }
+.send {
+    width: 55px;
+    background: #7654e8;
+    color: white;
+    border: none;
+    border-radius: 13px;
+    cursor: pointer;
+    font-size: 20px;
+}
 
-        td input.duration {
-            background: #edf5f9;
-            font-weight: bold;
-        }
+@media(max-width:650px) {
+    .sidebar {
+        width: 115px;
+        padding: 10px;
+    }
 
-        .totals {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-top: 20px;
-        }
+    .logo {
+        font-size: 16px;
+    }
 
-        .total-box {
-            padding: 15px;
-            text-align: center;
-            background: #f8fafc;
-            border: 1px solid #bbb;
-            border-radius: 8px;
-        }
+    .welcome h1 {
+        font-size: 25px;
+    }
 
-        .total-box h3 {
-            font-size: 15px;
-        }
-
-        .total-box strong {
-            display: block;
-            font-size: 25px;
-            color: #176b87;
-            direction: ltr;
-        }
-
-        @media (max-width: 700px) {
-            body {
-                padding: 5px;
-            }
-
-            .container {
-                padding: 8px;
-            }
-
-            h1 {
-                font-size: 21px;
-            }
-
-            .totals {
-                grid-template-columns: 1fr;
-            }
-
-            .range-control {
-                font-size: 12px;
-            }
-
-            .range-control input {
-                width: 65px;
-            }
-
-            button {
-                font-size: 13px;
-                padding: 10px;
-            }
-        }
-
-        @page {
-            size: A4 portrait;
-            margin: 8mm;
-        }
-
-        @media print {
-            html,
-            body {
-                width: 100%;
-                margin: 0;
-                padding: 0;
-                background: white;
-                color: #000;
-            }
-
-            .container {
-                width: 100%;
-                max-width: none;
-                margin: 0;
-                padding: 0;
-                border-radius: 0;
-            }
-
-            .buttons {
-                display: none !important;
-            }
-
-            h1 {
-                font-size: 22px;
-                margin: 0 0 12px;
-                color: #000;
-            }
-
-            .table-container {
-                width: 100%;
-                overflow: visible;
-            }
-
-            table {
-                width: 100%;
-                min-width: 0;
-                table-layout: fixed;
-                border-collapse: collapse;
-            }
-
-            th,
-            td {
-                border: 1px solid #333;
-                padding: 5px 2px;
-                font-size: 11px;
-                color: #000;
-                overflow-wrap: anywhere;
-            }
-
-            th {
-                background: #d3d3d3 !important;
-                font-size: 11px;
-                line-height: 1.5;
-            }
-
-            td input {
-                width: 100%;
-                padding: 3px 1px;
-                font-size: 11px;
-                color: #000;
-                border: none;
-                border-radius: 0;
-                background: transparent;
-                outline: none;
-            }
-
-            td input.duration {
-                background: transparent;
-            }
-
-            .totals {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 5px;
-                margin-top: 10px;
-            }
-
-            .total-box {
-                padding: 7px 3px;
-                border: 1px solid #555;
-                border-radius: 0;
-                background: white;
-            }
-
-            .total-box h3 {
-                font-size: 11px;
-            }
-
-            .total-box strong {
-                font-size: 15px;
-            }
-
-            thead {
-                display: table-header-group;
-            }
-
-            tr {
-                break-inside: avoid;
-                page-break-inside: avoid;
-            }
-        }
-    </style>
+    #chatBox {
+        padding: 15px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<div class="container">
+<aside class="sidebar">
 
-    <h1 id="title" contenteditable="true" dir="rtl">جدول کارکرد بیل آقای چاجی</h1>
+    <div class="logo">🤖 KHAR AI</div>
 
-    <div class="buttons">
+    <button class="new-chat" id="newChat">
+        + گفتگوی جدید
+    </button>
 
-        <label class="range-control">
-            از ردیف:
-            <input
-                type="text"
-                id="rangeStart"
-                inputmode="numeric"
-                value="۱۰"
-                autocomplete="off">
-        </label>
+    <h3>تاریخچه گفتگوها</h3>
 
-        <label class="range-control">
-            تا ردیف:
-            <input
-                type="text"
-                id="rangeEnd"
-                inputmode="numeric"
-                value="۱۳"
-                autocomplete="off">
-        </label>
+    <div id="history"></div>
 
-        <button type="button" class="add" onclick="addRowsRange()">
-            اضافه کردن ردیف‌ها
-        </button>
+</aside>
 
-        <button type="button" class="danger" onclick="deleteRowsRange()">
-            حذف ردیف‌ها
-        </button>
+<main class="main">
 
-        <button type="button" class="save" onclick="saveData(true)">
-            ذخیره اطلاعات
-        </button>
+    <header>
+        <strong>KHAR AI</strong>
+        <span class="status">● آنلاین</span>
+    </header>
 
-        <button type="button" class="print" onclick="window.print()">
-            چاپ / ذخیره PDF
-        </button>
+    <section id="chatBox">
 
-        <button type="button" onclick="exportCSV()">
-            خروجی CSV برای اکسل
-        </button>
-
-        <button type="button" class="danger" onclick="resetTable()">
-            پاک کردن همه اطلاعات
-        </button>
-
-    </div>
-
-    <div class="table-container">
-
-        <table id="workTable" dir="rtl">
-
-            <thead>
-                <tr>
-                    <th style="width: 8%">ردیف</th>
-                    <th style="width: 10%">روز</th>
-                    <th style="width: 15%">تاریخ</th>
-                    <th style="width: 14%">ساعت شروع کار</th>
-                    <th style="width: 14%">ساعت پایان کار</th>
-                    <th style="width: 11%">مدت کار</th>
-                    <th style="width: 13%">ساعات توقف کار</th>
-                    <th style="width: 15%">توضیحات</th>
-                </tr>
-            </thead>
-
-            <tbody id="tableBody"></tbody>
-
-        </table>
-
-    </div>
-
-    <div class="totals">
-
-        <div class="total-box">
-            <h3>جمع کل ساعات کار</h3>
-            <strong id="totalWork">۰۰:۰۰</strong>
+        <div class="welcome" id="welcome">
+            <h1>سلام! 👋</h1>
+            <p>من KHAR AI هستم. چطور می‌توانم کمکت کنم؟</p>
         </div>
 
-        <div class="total-box">
-            <h3>جمع ساعات توقف کار</h3>
-            <strong id="totalStop">۰۰:۰۰</strong>
-        </div>
+    </section>
 
-        <div class="total-box">
-            <h3>جمع کل ساعات کار خالص</h3>
-            <strong id="totalNet">۰۰:۰۰</strong>
-        </div>
+    <footer class="input-area">
 
-    </div>
+        <input
+            id="userInput"
+            type="text"
+            placeholder="پیامت را بنویس..."
+        >
 
-</div>
+        <button class="send" id="sendButton">
+            ➤
+        </button>
+
+    </footer>
+
+</main>
 
 <script>
-    const STORAGE_KEY = "excavator_work_table_v3";
 
-    let rows = [];
+let chats = JSON.parse(
+    localStorage.getItem("kharChats") || "{}"
+);
 
-    function newRow() {
-        return {
-            day: "",
-            date: "",
-            start: "",
-            end: "",
-            stop: "",
-            notes: ""
+let current = null;
+
+const input = document.getElementById("userInput");
+const box = document.getElementById("chatBox");
+const historyBox = document.getElementById("history");
+
+function save() {
+    localStorage.setItem(
+        "kharChats",
+        JSON.stringify(chats)
+    );
+}
+
+function newChat() {
+    current = Date.now().toString();
+    chats[current] = [];
+    save();
+    render();
+}
+
+function addMessage(text, user, time) {
+
+    const message = document.createElement("div");
+
+    message.className =
+        "message " + (user ? "user" : "bot");
+
+    const content = document.createElement("div");
+    content.textContent =
+        (user ? "👤 " : "🤖 ") + text;
+
+    const date = document.createElement("small");
+    date.textContent = time;
+
+    message.append(content, date);
+
+    return message;
+}
+
+function answer(text) {
+
+    const t = text.toLowerCase();
+
+    if (t.includes("سلام"))
+        return "سلام! خوش اومدی به KHAR AI 😊";
+
+    if (t.includes("خوبی"))
+        return "ممنون! من آماده‌ام بهت کمک کنم.";
+
+    if (t.includes("اسمت"))
+        return "اسم من KHAR AI هست 🤖";
+
+    if (t.includes("ساعت"))
+        return "ساعت فعلی: " +
+            new Date().toLocaleTimeString("fa-IR");
+
+    if (t.includes("تاریخ"))
+        return "تاریخ امروز: " +
+            new Date().toLocaleDateString("fa-IR");
+
+    if (t.includes("خداحافظ"))
+        return "خداحافظ! امیدوارم روز خوبی داشته باشی 🌹";
+
+    if (t.includes("کمک"))
+        return "حتماً! بگو در چه زمینه‌ای کمکت کنم؟";
+
+    return "پیامت رو دریافت کردم! 😊 هنوز اطلاعات کافی برای پاسخ به این سؤال ندارم.";
+}
+
+function send() {
+
+    const text = input.value.trim();
+
+    if (!text || !current) return;
+
+    const time = new Date().toLocaleTimeString("fa-IR");
+
+    chats[current].push({
+        text: text,
+        user: true,
+        time: time
+    });
+
+    chats[current].push({
+        text: answer(text),
+        user: false,
+        time: time
+    });
+
+    input.value = "";
+
+    save();
+    render();
+}
+
+function render() {
+
+    box.replaceChildren();
+
+    const messages = chats[current] || [];
+
+    if (messages.length === 0) {
+
+        const welcome = document.createElement("div");
+        welcome.className = "welcome";
+
+        const title = document.createElement("h1");
+        title.textContent = "سلام! 👋";
+
+        const subtitle = document.createElement("p");
+        subtitle.textContent =
+            "من KHAR AI هستم. چطور می‌توانم کمکت کنم؟";
+
+        welcome.append(title, subtitle);
+        box.appendChild(welcome);
+
+    }
+
+    messages.forEach(m => {
+        box.appendChild(
+            addMessage(m.text, m.user, m.time)
+        );
+    });
+
+    box.scrollTop = box.scrollHeight;
+
+    historyBox.replaceChildren();
+
+    Object.keys(chats).forEach(id => {
+
+        const button = document.createElement("button");
+
+        button.textContent = "گفتگو " + id.slice(-5);
+
+        button.onclick = () => {
+            current = id;
+            render();
         };
+
+        historyBox.appendChild(button);
+
+    });
+}
+
+document.getElementById("sendButton")
+    .addEventListener("click", send);
+
+document.getElementById("newChat")
+    .addEventListener("click", newChat);
+
+input.addEventListener("keydown", event => {
+
+    if (event.key === "Enter") {
+        send();
     }
 
-    function toEnglishNumbers(value) {
-        return String(value ?? "")
-            .replace(/[۰-۹]/g, n =>
-                "۰۱۲۳۴۵۶۷۸۹".indexOf(n)
-            )
-            .replace(/[٠-٩]/g, n =>
-                "٠١٢٣٤٥٦٧٨٩".indexOf(n)
-            );
-    }
+});
 
-    function toPersianNumbers(value) {
-        return String(value).replace(/[0-9]/g, n =>
-            "۰۱۲۳۴۵۶۷۸۹"[Number(n)]
-        );
-    }
+function updateClock() {
 
-    function normalizeRangeInput(input) {
-        const cursorPosition = input.selectionStart ?? input.value.length;
-        const oldValue = input.value;
+    document.querySelector("header strong")
+        .textContent = "KHAR AI | " +
+        new Date().toLocaleTimeString("fa-IR");
 
-        const englishValue = toEnglishNumbers(oldValue)
-            .replace(/\D/g, "");
+}
 
-        const newValue = toPersianNumbers(englishValue);
+setInterval(updateClock, 1000);
 
-        input.value = newValue;
-
-        try {
-            input.setSelectionRange(
-                Math.min(cursorPosition, newValue.length),
-                Math.min(cursorPosition, newValue.length)
-            );
-        } catch (error) {}
-    }
-
-    document.getElementById("rangeStart").addEventListener(
-        "input",
-        function() {
-            normalizeRangeInput(this);
-        }
-    );
-
-    document.getElementById("rangeEnd").addEventListener(
-        "input",
-        function() {
-            normalizeRangeInput(this);
-        }
-    );
-
-    function escapeHTML(value) {
-        return String(value ?? "").replace(/[&<>"']/g, char => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        })[char]);
-    }
-
-    function formatDateInput(value) {
-        let digits = toEnglishNumbers(value).replace(/\D/g, "");
-        digits = digits.slice(0, 8);
-
-        let result = "";
-
-        if (digits.length > 0) {
-            result = digits.slice(0, 4);
-        }
-
-        if (digits.length > 4) {
-            result += "/" + digits.slice(4, 6);
-        }
-
-        if (digits.length > 6) {
-            result += "/" + digits.slice(6, 8);
-        }
-
-        return toPersianNumbers(result);
-    }
-
-    function formatClockInput(value) {
-        let digits = toEnglishNumbers(value).replace(/\D/g, "");
-        digits = digits.slice(0, 4);
-
-        if (digits.length <= 2) {
-            return toPersianNumbers(digits);
-        }
-
-        return toPersianNumbers(
-            digits.slice(0, 2) + ":" + digits.slice(2)
-        );
-    }
-
-    function formatDurationInput(value) {
-        let digits = toEnglishNumbers(value).replace(/\D/g, "");
-        digits = digits.slice(0, 6);
-
-        if (digits.length <= 2) {
-            return toPersianNumbers(digits);
-        }
-
-        return toPersianNumbers(
-            digits.slice(0, digits.length - 2) +
-            ":" +
-            digits.slice(-2)
-        );
-    }
-
-    function formatTime(minutes) {
-        minutes = Math.max(0, Math.round(minutes || 0));
-
-        const hours = Math.floor(minutes / 60);
-        const mins = minutes % 60;
-
-        return toPersianNumbers(
-            String(hours).padStart(2, "0") +
-            ":" +
-            String(mins).padStart(2, "0")
-        );
-    }
-
-    function parseClock(value) {
-        value = toEnglishNumbers(value).trim();
-
-        const match = value.match(/^(\d{2}):([0-5]\d)$/);
-
-        if (!match) {
-            return null;
-        }
-
-        const hours = Number(match[1]);
-        const minutes = Number(match[2]);
-
-        if (hours > 23) {
-            return null;
-        }
-
-        return hours * 60 + minutes;
-    }
-
-    function parseDuration(value) {
-        value = toEnglishNumbers(value).trim();
-
-        if (!/^\d+:[0-5]\d$/.test(value)) {
-            return 0;
-        }
-
-        const parts = value.split(":");
-
-        return Number(parts[0]) * 60 + Number(parts[1]);
-    }
-
-    function hasBothTimes(row) {
-        return parseClock(row.start) !== null &&
-               parseClock(row.end) !== null;
-    }
-
-    function getWorkMinutes(row) {
-        const start = parseClock(row.start);
-        const end = parseClock(row.end);
-
-        if (start === null || end === null) {
-            return 0;
-        }
-
-        let duration = end - start;
-
-        if (duration < 0) {
-            duration += 24 * 60;
-        }
-
-        return duration;
-    }
-
-    function renderTable() {
-        const body = document.getElementById("tableBody");
-
-        body.innerHTML = "";
-
-        rows.forEach((row, index) => {
-            const tr = document.createElement("tr");
-
-            const duration = hasBothTimes(row)
-                ? formatTime(getWorkMinutes(row))
-                : "";
-
-            tr.innerHTML = `
-                <td class="row-number">
-                    ${toPersianNumbers(index + 1)}
-                </td>
-
-                <td>
-                    <input
-                        type="text"
-                        data-field="day"
-                        class="day-input"
-                        dir="rtl"
-                        lang="fa"
-                        autocomplete="off"
-                        spellcheck="false"
-                        value="${escapeHTML(row.day)}">
-                </td>
-
-                <td>
-                    <input
-                        type="text"
-                        data-field="date"
-                        class="date-input"
-                        dir="ltr"
-                        maxlength="10"
-                        placeholder="____/__/__"
-                        inputmode="numeric"
-                        autocomplete="off"
-                        value="${escapeHTML(row.date)}">
-                </td>
-
-                <td>
-                    <input
-                        type="text"
-                        data-field="start"
-                        class="clock-input"
-                        dir="ltr"
-                        maxlength="5"
-                        placeholder="__:__"
-                        inputmode="numeric"
-                        autocomplete="off"
-                        value="${escapeHTML(row.start)}">
-                </td>
-
-                <td>
-                    <input
-                        type="text"
-                        data-field="end"
-                        class="clock-input"
-                        dir="ltr"
-                        maxlength="5"
-                        placeholder="__:__"
-                        inputmode="numeric"
-                        autocomplete="off"
-                        value="${escapeHTML(row.end)}">
-                </td>
-
-                <td>
-                    <input
-                        type="text"
-                        class="duration"
-                        dir="ltr"
-                        placeholder="__:__"
-                        value="${duration}"
-                        readonly>
-                </td>
-
-                <td>
-                    <input
-                        type="text"
-                        data-field="stop"
-                        class="duration-input"
-                        dir="ltr"
-                        maxlength="9"
-                        placeholder="__:__"
-                        inputmode="numeric"
-                        autocomplete="off"
-                        value="${escapeHTML(row.stop)}">
-                </td>
-
-                <td>
-                    <input
-                        type="text"
-                        data-field="notes"
-                        class="notes"
-                        dir="rtl"
-                        lang="fa"
-                        autocomplete="off"
-                        spellcheck="false"
-                        value="${escapeHTML(row.notes)}">
-                </td>
-            `;
-
-            body.appendChild(tr);
-        });
-
-        calculateTotals();
-    }
-
-    function calculateTotals() {
-        let totalWork = 0;
-        let totalStop = 0;
-
-        rows.forEach(row => {
-            if (hasBothTimes(row)) {
-                totalWork += getWorkMinutes(row);
-            }
-
-            totalStop += parseDuration(row.stop);
-        });
-
-        const totalNet = Math.max(0, totalWork - totalStop);
-
-        document.getElementById("totalWork").textContent =
-            formatTime(totalWork);
-
-        document.getElementById("totalStop").textContent =
-            formatTime(totalStop);
-
-        document.getElementById("totalNet").textContent =
-            formatTime(totalNet);
-    }
-
-    document.getElementById("tableBody").addEventListener(
-        "input",
-        function(event) {
-            const input = event.target;
-            const field = input.dataset.field;
-
-            if (!field) {
-                return;
-            }
-
-            const tr = input.closest("tr");
-
-            const index = Array.from(
-                tr.parentNode.children
-            ).indexOf(tr);
-
-            if (field === "day" || field === "notes") {
-                rows[index][field] = input.value;
-
-                calculateTotals();
-                saveData(false);
-
-                return;
-            }
-
-            const oldValue = input.value;
-            const oldCursor = input.selectionStart ?? oldValue.length;
-
-            const digitsBeforeCursor = toEnglishNumbers(
-                oldValue.slice(0, oldCursor)
-            ).replace(/\D/g, "").length;
-
-            if (field === "date") {
-                input.value = formatDateInput(input.value);
-            }
-
-            if (field === "start" || field === "end") {
-                input.value = formatClockInput(input.value);
-            }
-
-            if (field === "stop") {
-                input.value = formatDurationInput(input.value);
-            }
-
-            let newCursor = 0;
-            let digitCount = 0;
-
-            while (
-                newCursor < input.value.length &&
-                digitCount < digitsBeforeCursor
-            ) {
-                if (/[0-9۰-۹]/.test(input.value[newCursor])) {
-                    digitCount++;
-                }
-
-                newCursor++;
-            }
-
-            try {
-                input.setSelectionRange(newCursor, newCursor);
-            } catch (error) {}
-
-            rows[index][field] = input.value;
-
-            if (field === "start" || field === "end") {
-                tr.querySelector(".duration").value =
-                    hasBothTimes(rows[index])
-                        ? formatTime(getWorkMinutes(rows[index]))
-                        : "";
-            }
-
-            calculateTotals();
-            saveData(false);
-        }
-    );
-
-    function saveData(showMessage = false) {
-        try {
-            const data = {
-                title: document.getElementById("title").innerText,
-                rows: rows
-            };
-
-            localStorage.setItem(
-                STORAGE_KEY,
-                JSON.stringify(data)
-            );
-
-            if (showMessage) {
-                alert("اطلاعات با موفقیت ذخیره شد.");
-            }
-        } catch (error) {
-            if (showMessage) {
-                alert(
-                    "ذخیره اطلاعات انجام نشد. ممکن است مرورگر اجازه ذخیره‌سازی ندهد."
-                );
-            }
-        }
-    }
-
-    function loadData() {
-        try {
-            const saved = localStorage.getItem(STORAGE_KEY);
-
-            if (saved) {
-                const data = JSON.parse(saved);
-
-                if (Array.isArray(data.rows)) {
-                    rows = data.rows.map(row => ({
-                        ...newRow(),
-                        ...row
-                    }));
-
-                    rows.forEach(row => {
-                        row.day = String(row.day ?? "");
-                        row.notes = String(row.notes ?? "");
-                        row.date = formatDateInput(row.date);
-                        row.start = formatClockInput(row.start);
-                        row.end = formatClockInput(row.end);
-                        row.stop = formatDurationInput(row.stop);
-                    });
-
-                    if (data.title !== undefined) {
-                        document.getElementById("title").innerText =
-                            data.title;
-                    }
-
-                    return;
-                }
-            }
-        } catch (error) {
-            console.log("بارگذاری اطلاعات ناموفق بود.");
-        }
-
-        rows = Array.from(
-            { length: 100 },
-            () => newRow()
-        );
-    }
-
-    document.getElementById("title").addEventListener(
-        "input",
-        function() {
-            saveData(false);
-        }
-    );
-
-    function addRow() {
-        rows.push(newRow());
-
-        renderTable();
-        saveData(false);
-    }
-
-    function getSelectedRange() {
-        const start = Number(
-            toEnglishNumbers(
-                document.getElementById("rangeStart").value
-            )
-        );
-
-        const end = Number(
-            toEnglishNumbers(
-                document.getElementById("rangeEnd").value
-            )
-        );
-
-        if (
-            !Number.isInteger(start) ||
-            !Number.isInteger(end) ||
-            start < 1 ||
-            end < start
-        ) {
-            alert("شماره شروع و پایان را درست وارد کنید.");
-            return null;
-        }
-
-        return {
-            start: start,
-            end: end,
-            count: end - start + 1
-        };
-    }
-
-    function addRowsRange() {
-        const range = getSelectedRange();
-
-        if (!range) {
-            return;
-        }
-
-        const insertIndex = Math.min(
-            range.start - 1,
-            rows.length
-        );
-
-        const newRows = Array.from(
-            { length: range.count },
-            () => newRow()
-        );
-
-        rows.splice(insertIndex, 0, ...newRows);
-
-        renderTable();
-        saveData(false);
-
-        alert(
-            toPersianNumbers(range.count) +
-            " ردیف جدید اضافه شد."
-        );
-    }
-
-    function deleteRowsRange() {
-        const range = getSelectedRange();
-
-        if (!range) {
-            return;
-        }
-
-        if (range.start > rows.length) {
-            alert("شماره شروع از تعداد ردیف‌های جدول بیشتر است.");
-            return;
-        }
-
-        const actualEnd = Math.min(range.end, rows.length);
-
-        const confirmed = confirm(
-            "ردیف‌های شماره " +
-            toPersianNumbers(range.start) +
-            " تا " +
-            toPersianNumbers(actualEnd) +
-            " حذف شوند؟"
-        );
-
-        if (!confirmed) {
-            return;
-        }
-
-        rows.splice(
-            range.start - 1,
-            actualEnd - range.start + 1
-        );
-
-        renderTable();
-        saveData(false);
-
-        alert("ردیف‌های انتخاب‌شده حذف شدند.");
-    }
-
-    function resetTable() {
-        const confirmed = confirm(
-            "آیا مطمئن هستید؟ تمام اطلاعات این جدول پاک می‌شود."
-        );
-
-        if (!confirmed) {
-            return;
-        }
-
-        localStorage.removeItem(STORAGE_KEY);
-
-        document.getElementById("title").innerText =
-            "جدول کارکرد بیل آقای چاجی";
-
-        rows = Array.from(
-            { length: 100 },
-            () => newRow()
-        );
-
-        renderTable();
-        saveData(false);
-    }
-
-    function exportCSV() {
-        const data = [[
-            "ردیف",
-            "روز",
-            "تاریخ",
-            "ساعت شروع کار",
-            "ساعت پایان کار",
-            "مدت کار",
-            "ساعات توقف کار",
-            "توضیحات"
-        ]];
-
-        rows.forEach((row, index) => {
-            const duration = hasBothTimes(row)
-                ? formatTime(getWorkMinutes(row))
-                : "";
-
-            data.push([
-                toPersianNumbers(index + 1),
-                row.day,
-                row.date,
-                row.start,
-                row.end,
-                duration,
-                row.stop,
-                row.notes
-            ]);
-        });
-
-        const csv = "\uFEFF" + data.map(row =>
-            row.map(value =>
-                '"' + String(value ?? "").replace(/"/g, '""') + '"'
-            ).join(",")
-        ).join("\r\n");
-
-        const blob = new Blob(
-            [csv],
-            { type: "text/csv;charset=utf-8;" }
-        );
-
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-
-        link.href = url;
-        link.download = "jadval-karkard.csv";
-
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    loadData();
-    renderTable();
+if (Object.keys(chats).length === 0) {
+    newChat();
+} else {
+    current = Object.keys(chats).pop();
+    render();
+}
 
 </script>
 
